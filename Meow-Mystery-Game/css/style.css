@@ -1,0 +1,448 @@
+/* ============================================
+   喵魔人偵探社 - 全域樣式
+   製作人：喵魔人
+   ============================================ */
+
+/* --- CSS Variables --- */
+:root {
+    /* Colors - Dark mystery theme */
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #1a1a2e;
+    --bg-card-hover: #22223a;
+    --bg-input: #16213e;
+
+    --text-primary: #eaeaea;
+    --text-secondary: #a0a0b8;
+    --text-muted: #6a6a80;
+
+    --accent-primary: #e94560;
+    --accent-secondary: #0f3460;
+    --accent-gold: #f5c518;
+    --accent-green: #2ecc71;
+    --accent-blue: #3498db;
+    --accent-purple: #9b59b6;
+    --accent-orange: #e67e22;
+
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    --success: #27ae60;
+
+    --border-color: #2a2a42;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+
+    /* Typography - Elderly-friendly sizes */
+    --font-xs: 16px;
+    --font-sm: 18px;
+    --font-base: 22px;
+    --font-lg: 26px;
+    --font-xl: 32px;
+    --font-2xl: 42px;
+    --font-3xl: 56px;
+
+    --font-family: 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Segoe UI', sans-serif;
+
+    /* Spacing */
+    --space-xs: 6px;
+    --space-sm: 10px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 36px;
+
+    /* Borders */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-full: 9999px;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-base);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Screens --- */
+.screen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.screen.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    font-family: var(--font-family);
+    font-size: var(--font-base);
+    font-weight: 600;
+    padding: var(--space-sm) var(--space-lg);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-xl {
+    font-size: var(--font-lg);
+    padding: var(--space-md) var(--space-xl);
+    border-radius: var(--radius-lg);
+    min-height: 64px;
+}
+
+.btn-sm {
+    font-size: var(--font-sm);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm);
+    min-height: 40px;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary), #c0392b);
+    color: #fff;
+    border-color: var(--accent-primary);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #ff5a75, var(--accent-primary));
+}
+
+.btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--text-muted);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #c0392b, #8e1a1a);
+    color: #fff;
+    border-color: #c0392b;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--warning), var(--accent-orange));
+    color: #000;
+    border-color: var(--warning);
+    font-weight: 700;
+}
+
+.btn-action {
+    background: var(--accent-secondary);
+    color: var(--text-primary);
+    border-color: #1a4a80;
+}
+
+.btn-action:hover {
+    background: #1a4a80;
+}
+
+.btn-back {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    font-size: var(--font-lg);
+    padding: var(--space-xs);
+}
+
+.btn-icon {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+    padding: var(--space-sm);
+    font-size: var(--font-lg);
+    min-width: 52px;
+}
+
+/* --- Inputs --- */
+.input-xl {
+    font-family: var(--font-family);
+    font-size: var(--font-base);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    width: 100%;
+    min-height: 56px;
+    transition: border-color 0.2s;
+}
+
+.input-xl:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.2);
+}
+
+.input-xl::placeholder {
+    color: var(--text-muted);
+}
+
+textarea.input-xl {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.input-group {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.input-group .input-xl {
+    flex: 1;
+}
+
+/* --- Form --- */
+.form-group {
+    margin-bottom: var(--space-lg);
+}
+
+.form-group label {
+    display: block;
+    font-size: var(--font-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.label-hint {
+    font-size: var(--font-sm);
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+/* --- Badges --- */
+.badge-author {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--font-sm);
+    color: var(--accent-gold);
+    background: rgba(245, 197, 24, 0.1);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(245, 197, 24, 0.3);
+}
+
+/* --- Status Messages --- */
+.status-message {
+    font-size: var(--font-base);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    margin-top: var(--space-md);
+    text-align: center;
+}
+
+.status-message.error {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.status-message.success {
+    background: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.status-message.info {
+    background: rgba(52, 152, 219, 0.15);
+    color: #3498db;
+    border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+/* --- Modal --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    position: relative;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    width: 90%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    z-index: 1;
+}
+
+.modal-content h2 {
+    font-size: var(--font-xl);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.modal-actions {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.modal-actions .btn {
+    flex: 1;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* --- Spectator Mode --- */
+.spectator-badge {
+    display: inline-block;
+    margin-left: var(--space-md);
+    padding: var(--space-xs) var(--space-md);
+    background: rgba(155, 89, 182, 0.15);
+    color: var(--accent-purple);
+    border: 1px solid rgba(155, 89, 182, 0.3);
+    border-radius: var(--radius-full);
+    font-size: var(--font-sm);
+    font-weight: 600;
+    vertical-align: middle;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.spectator-count {
+    display: inline-block;
+    margin-left: var(--space-sm);
+    padding: var(--space-xs) var(--space-md);
+    background: rgba(155, 89, 182, 0.1);
+    color: var(--accent-purple);
+    border-radius: var(--radius-md);
+    font-size: var(--font-sm);
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+.player-role-badge.spectator {
+    background: rgba(155, 89, 182, 0.2);
+    color: var(--accent-purple);
+    border: 1px solid rgba(155, 89, 182, 0.3);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    :root {
+        --font-base: 20px;
+        --font-lg: 24px;
+        --font-xl: 28px;
+        --font-2xl: 36px;
+    }
+}

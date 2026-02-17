@@ -1,0 +1,333 @@
+/* ============================================
+   Chat / Dialogue System Styles
+   LINE-style bubbles, elderly friendly
+   ============================================ */
+
+/* --- Chat Messages Container --- */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    scroll-behavior: smooth;
+}
+
+/* --- Message Base --- */
+.chat-msg {
+    display: flex;
+    gap: var(--space-md);
+    max-width: 85%;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* --- Narrator / AI Messages --- */
+.chat-msg.narrator {
+    max-width: 100%;
+    align-self: center;
+}
+
+.chat-msg.narrator .msg-bubble {
+    background: linear-gradient(135deg, rgba(155, 89, 182, 0.15), rgba(52, 152, 219, 0.15));
+    border: 1px solid rgba(155, 89, 182, 0.3);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    font-size: var(--font-base);
+    line-height: 1.8;
+    text-align: left;
+    color: var(--text-primary);
+    width: 100%;
+}
+
+.chat-msg.narrator .msg-sender {
+    color: var(--accent-purple);
+    font-weight: 700;
+    font-size: var(--font-lg);
+    margin-bottom: var(--space-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+/* --- Player Messages (Others) --- */
+.chat-msg.other {
+    align-self: flex-start;
+}
+
+.chat-msg.other .msg-avatar {
+    font-size: 40px;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-msg.other .msg-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.chat-msg.other .msg-sender {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding-left: var(--space-sm);
+}
+
+.chat-msg.other .msg-bubble {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    border-top-left-radius: 4px;
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--font-base);
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+/* --- Player Messages (Self) --- */
+.chat-msg.self {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.chat-msg.self .msg-bubble {
+    background: linear-gradient(135deg, #0f3460, #16213e);
+    border: 1px solid rgba(52, 152, 219, 0.3);
+    border-radius: var(--radius-lg);
+    border-top-right-radius: 4px;
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--font-base);
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+.chat-msg.self .msg-avatar {
+    font-size: 40px;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-msg.self .msg-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.chat-msg.self .msg-sender {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding-right: var(--space-sm);
+}
+
+/* --- System Messages --- */
+.chat-msg.system {
+    max-width: 100%;
+    align-self: center;
+}
+
+.chat-msg.system .msg-bubble {
+    background: rgba(231, 76, 60, 0.1);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--font-base);
+    color: var(--accent-primary);
+    text-align: center;
+    font-weight: 600;
+}
+
+/* --- Death announcement --- */
+.chat-msg.death {
+    max-width: 100%;
+    align-self: center;
+}
+
+.chat-msg.death .msg-bubble {
+    background: linear-gradient(135deg, rgba(192, 57, 43, 0.2), rgba(142, 26, 26, 0.2));
+    border: 2px solid rgba(231, 76, 60, 0.5);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    font-size: var(--font-lg);
+    color: #ff6b6b;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* --- Private / Secret Messages --- */
+.chat-msg.private {
+    max-width: 100%;
+    align-self: center;
+}
+
+.chat-msg.private .msg-bubble {
+    background: linear-gradient(135deg, rgba(245, 197, 24, 0.1), rgba(230, 126, 34, 0.1));
+    border: 1px solid rgba(245, 197, 24, 0.3);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    font-size: var(--font-base);
+    color: var(--accent-gold);
+    position: relative;
+}
+
+.chat-msg.private .msg-bubble::before {
+    content: '🔒 私密訊息 - 僅你可見';
+    display: block;
+    font-size: var(--font-sm);
+    color: var(--accent-orange);
+    margin-bottom: var(--space-sm);
+    font-weight: 600;
+}
+
+/* --- Vote message --- */
+.chat-msg.vote {
+    max-width: 100%;
+    align-self: center;
+}
+
+.chat-msg.vote .msg-bubble {
+    background: linear-gradient(135deg, rgba(243, 156, 18, 0.1), rgba(230, 126, 34, 0.1));
+    border: 2px solid rgba(243, 156, 18, 0.4);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    font-size: var(--font-lg);
+    color: var(--accent-gold);
+    text-align: center;
+    font-weight: 600;
+}
+
+/* --- Loading indicator --- */
+.chat-msg.loading {
+    align-self: center;
+}
+
+.chat-msg.loading .msg-bubble {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md) var(--space-xl);
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.loading-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: loadingBounce 1.4s ease-in-out infinite;
+}
+
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes loadingBounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Voting Panel in Chat --- */
+.voting-panel-inline {
+    background: var(--bg-card);
+    border: 2px solid var(--warning);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin: var(--space-md) 0;
+    text-align: center;
+}
+
+.voting-panel-inline h3 {
+    font-size: var(--font-lg);
+    color: var(--warning);
+    margin-bottom: var(--space-md);
+}
+
+.voting-panel-inline .vote-buttons {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+}
+
+/* --- Suspect Selection in Accusation Modal --- */
+.suspect-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+
+.suspect-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-base);
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-family);
+}
+
+.suspect-btn:hover {
+    border-color: var(--accent-primary);
+}
+
+.suspect-btn.selected {
+    border-color: var(--accent-primary);
+    background: rgba(233, 69, 96, 0.15);
+}
+
+.suspect-btn .suspect-avatar {
+    font-size: 28px;
+}
+
+/* --- Voting Info --- */
+.voting-info {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.voting-info .accusation-text {
+    font-size: var(--font-base);
+    color: var(--text-secondary);
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    text-align: left;
+}
+
+.voting-info .accused-name {
+    font-size: var(--font-xl);
+    color: var(--accent-primary);
+    font-weight: 700;
+    margin: var(--space-md) 0;
+}
+
+.voting-status {
+    margin-top: var(--space-lg);
+    text-align: center;
+    font-size: var(--font-lg);
+}
+
+#voting-actions {
+    display: flex;
+    gap: var(--space-md);
+}
+
+#voting-actions .btn {
+    flex: 1;
+}
